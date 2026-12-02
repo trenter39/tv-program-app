@@ -9,7 +9,7 @@ namespace TVProgramApp
     {
         private readonly DataTable _table = new("table");
         private readonly ScheduleService _schedule = new();
-        private string _dayOfWeek;
+        private string _dayOfWeek = DayOfWeekHelper.GetDefaultDayOfWeek();
         public TVProgramForm()
         {
             InitializeComponent();
@@ -18,8 +18,8 @@ namespace TVProgramApp
         {
             dataGridTVShow.DataSource = _table;
             SetupColumns();
-            dataGridTVShow.Columns["Program Time"].FillWeight = 30;
-            dataGridTVShow.Columns["Program Name"].FillWeight = 70;
+            dataGridTVShow.Columns["Program Time"]!.FillWeight = 30;
+            dataGridTVShow.Columns["Program Name"]!.FillWeight = 70;
             _schedule.DeserializeFromJson("schedule.json");
             _dayOfWeek = DayOfWeekHelper.GetDefaultDayOfWeek();
             RefreshGrid();
@@ -91,7 +91,11 @@ namespace TVProgramApp
                 return;
             }
             var row = dataGridTVShow.SelectedRows[0];
-            string oldTime = row.Cells[0].Value.ToString();
+            if (row.Cells[0].Value is not string oldTime)
+            {
+                MessageBox.Show("The selected program has no time!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             if (!_schedule.IsTimeUnique(_dayOfWeek, newTime) && newTime != oldTime)
             {
                 MessageBox.Show("This time is already used!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -108,7 +112,11 @@ namespace TVProgramApp
                 MessageBox.Show("Select a row to delete!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            string time = dataGridTVShow.SelectedRows[0].Cells[0].Value.ToString();
+            if (dataGridTVShow.SelectedRows[0].Cells[0].Value is not string time)
+            {
+                MessageBox.Show("The selected program has no time!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             _schedule.RemoveProgram(_dayOfWeek, time);
             RefreshGrid();
         }
@@ -157,8 +165,8 @@ namespace TVProgramApp
         {
             if (e.RowIndex < 0) return;
             var row = dataGridTVShow.Rows[e.RowIndex];
-            programTimeTextBox.Text = row.Cells[0].Value.ToString();
-            programNameTextBox.Text = row.Cells[1].Value.ToString();
+            programTimeTextBox.Text = row.Cells[0].Value?.ToString() ?? string.Empty;
+            programNameTextBox.Text = row.Cells[1].Value?.ToString() ?? string.Empty;
         }
         private void DayButton_Click(object sender, EventArgs e)
         {

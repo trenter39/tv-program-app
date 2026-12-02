@@ -1,5 +1,13 @@
 # TV Program App
 
-dated May 2024 and was improved in September 2025. the idea was to create a desktop application for managing a weekly TV program schedule. users can switch between days of the week, add, edit, or delete programs, and view them in a table sorted by time. the app also supports searching by time or name, and automatically saves all changes to a `schedule.json` file.
+TV Program App is a Windows desktop application for managing a weekly TV schedule. Built with C# and .NET 11 using Windows Forms, it lets users switch between weekdays, add, edit, and delete programs, view programs sorted by time, and search by time or name. Schedule changes are automatically saved to `schedule.json` using Newtonsoft.Json.
+
+## Running the application
+
+You need to have the [.NET SDK](https://dotnet.microsoft.com/download) installed to run this application. From the project directory, start it with:
+
+```
+dotnet run
+```
 
 ![TV Program App preview](https://github.com/trenter39/tvprogramapp/blob/master/preview.png)

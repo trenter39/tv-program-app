@@ -343,8 +343,6 @@
         private TextBox programNameTextBox;
         private TextBox programTimeTextBox;
         private Label TVProgramLabel;
-        private ToolStrip dayStrip;
-        // Replace ToolStripButton declarations with Button for day buttons
         private Button MondayButton;
         private Button TuesdayButton;
         private Button WednesdayButton;
@@ -355,12 +353,5 @@
         private Button TimeSearchButton;
         private Button NameSearchButton;
         private Button ResetButton;
-        private Button button1;
-        private Button button2;
-        private Button button3;
-        private Button button4;
-        private Button button5;
-        private Button button6;
-        private Button button7;
     }
 }
