@@ -10,4 +10,4 @@ You need to have the [.NET SDK](https://dotnet.microsoft.com/download) installed
 dotnet run
 ```
 
-![TV Program App preview](https://github.com/trenter39/tvprogramapp/blob/master/preview.png)
+![TV Program App preview](./preview.png)
