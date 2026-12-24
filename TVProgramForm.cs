@@ -2,6 +2,7 @@
 using TVProgramApp.Models;
 using TVProgramApp.Services;
 using System.Data;
+using System.Runtime.InteropServices;
 
 namespace TVProgramApp
 {
@@ -10,10 +11,31 @@ namespace TVProgramApp
         private readonly DataTable _table = new("table");
         private readonly ScheduleService _schedule = new();
         private string _dayOfWeek = DayOfWeekHelper.GetDefaultDayOfWeek();
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        private static extern bool DestroyIcon(IntPtr handle);
+
         public TVProgramForm()
         {
             InitializeComponent();
+            LoadAppIcon();
         }
+
+        private void LoadAppIcon()
+        {
+            using Stream? stream = typeof(TVProgramForm).Assembly
+                .GetManifestResourceStream("TVProgramApp.Icons.logo.png");
+            if (stream is null) return;
+
+            using var original = new Bitmap(stream);
+
+            IntPtr hIcon = original.GetHicon();
+            using var tempIcon = Icon.FromHandle(hIcon);
+            Icon = (Icon)tempIcon.Clone();
+            DestroyIcon(hIcon);
+            
+        }
+
         private void TVProgramForm_Load(object sender, EventArgs e)
         {
             dataGridTVShow.DataSource = _table;
